@@ -3,18 +3,60 @@ export type Link = { label: string; href: string };
 export const site = {
   name: "Emad Riyaz Ahamed",
   email: "emadriyaz1@gmail.com",
+  cv: "/Emad_Riyaz_Ahamed_CV.pdf",
+  tagline: "I build things with Python and ML.",
   intro:
-    "I study Computer Science (Artificial Intelligence) at the University of Sheffield. I'm currently on my placement year at Jaguar Land Rover in Gaydon, working on a Python document-extraction pipeline. Outside work I build machine learning, computer vision and robotics projects.",
-  links: [
-    { label: "Email", href: "mailto:emadriyaz1@gmail.com" },
-    { label: "GitHub", href: "https://github.com/Shadowblades746" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/emad-riyaz/" },
-    { label: "CV (PDF)", href: "/Emad_Riyaz_Ahamed_CV.pdf" },
-  ] satisfies Link[],
+    "I study Computer Science (Artificial Intelligence) at the University of Sheffield. I'm currently on my placement year at Jaguar Land Rover in Gaydon, working on a Python document-extraction pipeline.",
+  github: "https://github.com/Shadowblades746",
+  linkedin: "https://www.linkedin.com/in/emad-riyaz/",
+  // Optional: put a photo at public/me.jpg and set this to "/me.jpg".
+  // Leave as "" to hide the photo.
+  photo: "",
 };
+
+export const nav = [
+  { id: "about", label: "About", n: "01" },
+  { id: "experience", label: "Experience", n: "02" },
+  { id: "projects", label: "Projects", n: "03" },
+  { id: "education", label: "Education", n: "04" },
+  { id: "contact", label: "Contact", n: "05" },
+];
+
+export const about = [
+  "I study Computer Science (AI) at Sheffield and I'm on my placement year at Jaguar Land Rover, where I work on a Python pipeline that turns thousands of documents into structured records.",
+  "Outside work I build machine learning, computer vision and robotics projects: a Clash Royale deck optimiser that won People's Choice at HackSheffield10, a TurtleBot that maps arenas on its own, and a reinforcement learning agent that cut its Laguna Seca lap time from 3:05 to 1:24.",
+  "I also mentor Sheffield students applying for placements, mostly on CVs, coding assessments and interviews.",
+];
+
+export const skills = [
+  {
+    label: "Languages",
+    items: ["Python", "Java", "Ruby", "JavaScript", "SQL", "HTML/CSS", "C#", "Haskell"],
+  },
+  {
+    label: "Tools",
+    items: ["Git", "Linux command line", "IntelliJ IDEA", "VS Code", "Agile & Scrum"],
+  },
+  {
+    label: "Libraries",
+    items: [
+      "PyTorch",
+      "PyMuPDF",
+      "RapidOCR",
+      "pytest",
+      "NumPy",
+      "pandas",
+      "OpenCV",
+      "ROS 2",
+      "Spring Boot",
+      "React",
+    ],
+  },
+];
 
 export const experience = [
   {
+    tab: "Jaguar Land Rover",
     role: "Software Engineering Placement Student",
     org: "Jaguar Land Rover",
     place: "Gaydon, UK",
@@ -26,6 +68,7 @@ export const experience = [
     ],
   },
   {
+    tab: "School Helpdesk",
     role: "Volunteer, Digital Tech Committee",
     org: "Digital Helpdesk, Reigate Grammar School",
     place: "Reigate, UK",
@@ -41,6 +84,9 @@ export type Project = {
   summary: string;
   stack: string;
   note?: string;
+  featured?: boolean;
+  // Optional screenshot, e.g. "/projects/clash.png" (file in public/projects/)
+  image?: string;
   links: Link[];
 };
 
@@ -51,6 +97,7 @@ export const projects: Project[] = [
       "Desktop app that analyses and optimises Clash Royale decks with a classifier I trained, plus gameplay metrics in a Tkinter GUI.",
     stack: "Python · PyTorch · Tkinter",
     note: "HackSheffield10, People's Choice Award",
+    featured: true,
     links: [
       {
         label: "Code",
@@ -68,6 +115,7 @@ export const projects: Project[] = [
       "Multi-threaded ROS 2 pipeline on a TurtleBot3 that combines LiDAR obstacle avoidance, OpenCV HSV vision and Nav2 map saving to map an arena and find targets.",
     stack: "Python · OpenCV · ROS 2",
     note: "Team project",
+    featured: true,
     links: [
       {
         label: "Code",
@@ -81,6 +129,7 @@ export const projects: Project[] = [
       "Racing agent in TORCS, benchmarking SAC against PPO and rule-based baselines. Reward shaping and speed constraints cut Laguna Seca lap time from 3:05 to 1:24.",
     stack: "Python · PyTorch · TORCS",
     note: "Team project",
+    featured: true,
     links: [
       {
         label: "Code",
