@@ -1,30 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  --background: #211510; /* mahogany, a touch lighter than before */
-  --surface: #2e1d15; /* panels and cards */
-  --foreground: #f8eedd; /* headings: bright cream */
-  --slate: #dccbb1; /* body text: warm parchment */
-  --muted: #c9b79d; /* dates, stacks, labels */
-  --faint: #7d6652; /* decorative lines only, never text */
-  --rule: #4a3226; /* dividers */
-  --ember: #f2ac63; /* accent: firelight */
+  --paper: #fdf8ef; /* page */
+  --ink: #2a2238; /* text and outlines */
+  --soft: #5a5068; /* secondary text */
+  --blush: #ffd6e0;
+  --peach: #ffe0c7;
+  --butter: #fff0b8;
+  --mint: #d2f1e0;
+  --sky: #d4e8ff;
+  --lilac: #e4dbff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-foreground: var(--foreground);
-  --color-slate: var(--slate);
-  --color-muted: var(--muted);
-  --color-faint: var(--faint);
-  --color-rule: var(--rule);
-  --color-ember: var(--ember);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-blush: var(--blush);
+  --color-peach: var(--peach);
+  --color-butter: var(--butter);
+  --color-mint: var(--mint);
+  --color-sky: var(--sky);
+  --color-lilac: var(--lilac);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
 
-  /* Slightly larger text scale so nothing is small */
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.5;
   --text-sm: 0.9375rem;
@@ -34,38 +36,20 @@
 }
 
 html {
-  color-scheme: dark;
-  background: var(--background);
+  background: var(--paper);
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
 body {
-  color: var(--foreground);
+  color: var(--ink);
   font-family: var(--font-sans);
-  font-feature-settings: "tnum" 1;
+  background-color: var(--paper);
+  /* faint notebook dot grid */
+  background-image: radial-gradient(rgba(42, 34, 56, 0.1) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
-
-/* Faint ember glow along the bottom edge. Delete this block to remove it. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 70% 40% at 50% 115%,
-    rgba(242, 172, 99, 0.09),
-    transparent 70%
-  );
 }
 
 h1,
@@ -80,12 +64,74 @@ li {
 }
 
 ::selection {
-  background: var(--ember);
-  color: var(--background);
+  background: var(--lilac);
+  color: var(--ink);
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--ember);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
+}
+
+/* Sticker look: ink outline plus a hard offset shadow */
+.sticker {
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.sticker-sm {
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.lift {
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+.lift:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* Scrolling ticker */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+
+  .marquee-dup {
+    display: none;
+  }
+
+  .lift,
+  .lift:hover {
+    transition: none;
+    transform: none;
+  }
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-type Item = { id: string; label: string; n: string };
+type Item = { id: string; label: string };
 
 export default function MobileMenu({ items, cv }: { items: Item[]; cv: string }) {
   const [open, setOpen] = useState(false);
@@ -23,7 +23,7 @@ export default function MobileMenu({ items, cv }: { items: Item[]; cv: string })
         aria-expanded={open}
         aria-controls="mobile-nav"
         onClick={() => setOpen((o) => !o)}
-        className="font-mono text-sm text-ember"
+        className="sticker-sm rounded-full bg-butter px-4 py-1.5 font-mono text-sm font-medium"
       >
         {open ? "Close" : "Menu"}
       </button>
@@ -32,7 +32,7 @@ export default function MobileMenu({ items, cv }: { items: Item[]; cv: string })
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="absolute inset-x-0 top-16 border-b border-rule bg-background px-6 py-8"
+          className="absolute inset-x-0 top-16 border-b-2 border-ink bg-paper px-6 py-8"
         >
           <ul className="space-y-5">
             {items.map((item) => (
@@ -40,11 +40,8 @@ export default function MobileMenu({ items, cv }: { items: Item[]; cv: string })
                 <a
                   href={`#${item.id}`}
                   onClick={() => setOpen(false)}
-                  className="text-2xl font-semibold"
+                  className="font-serif text-3xl"
                 >
-                  <span className="mr-3 font-mono text-sm font-normal text-ember">
-                    {item.n}.
-                  </span>
                   {item.label}
                 </a>
               </li>
@@ -54,9 +51,9 @@ export default function MobileMenu({ items, cv }: { items: Item[]; cv: string })
                 href={cv}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block border border-ember px-5 py-3 font-mono text-sm text-ember"
+                className="sticker-sm inline-block rounded-full bg-lilac px-5 py-2 font-mono text-sm font-medium"
               >
-                Resume
+                CV (PDF)
               </a>
             </li>
           </ul>

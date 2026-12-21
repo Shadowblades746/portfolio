@@ -1,44 +1,75 @@
 export type Link = { label: string; href: string };
+export type Tone = "blush" | "peach" | "butter" | "mint" | "sky" | "lilac";
 
 export const site = {
   name: "Emad Riyaz Ahamed",
   email: "emadriyaz1@gmail.com",
   cv: "/Emad_Riyaz_Ahamed_CV.pdf",
-  tagline: "I build things with Python and ML.",
+  tagline: "I build things with Python, mostly ML and robotics.",
   intro:
     "I study Computer Science (Artificial Intelligence) at the University of Sheffield. I'm currently on my placement year at Jaguar Land Rover in Gaydon, working on a Python document-extraction pipeline.",
   github: "https://github.com/Shadowblades746",
   linkedin: "https://www.linkedin.com/in/emad-riyaz/",
-  // Optional: put a photo at public/me.jpg and set this to "/me.jpg".
-  // Leave as "" to hide the photo.
+  // Optional: put a photo at public/me.jpg and set this to "/me.jpg". "" hides it.
   photo: "",
 };
 
 export const nav = [
-  { id: "about", label: "About", n: "01" },
-  { id: "experience", label: "Experience", n: "02" },
-  { id: "projects", label: "Projects", n: "03" },
-  { id: "education", label: "Education", n: "04" },
-  { id: "contact", label: "Contact", n: "05" },
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "education", label: "Education" },
+  { id: "contact", label: "Contact" },
+];
+
+export const ticker = [
+  "Computer Science (AI) at Sheffield",
+  "Placement at Jaguar Land Rover",
+  "HackSheffield10 People's Choice",
+  "~10,000 files → ~2,500 records",
+  "Laguna Seca lap 3:05 → 1:24",
+  "John Roach Scholar",
+  "Year 1: First Class (71.1%)",
+];
+
+export const stats: { value: string; label: string; tone: Tone }[] = [
+  {
+    value: "~80h → 3–4h",
+    label: "Document extraction at Jaguar Land Rover, manual versus my pipeline",
+    tone: "peach",
+  },
+  {
+    value: "10,000 → 2,500",
+    label: "Files reduced to records by that same pipeline",
+    tone: "mint",
+  },
+  {
+    value: "3:05 → 1:24",
+    label: "Laguna Seca lap time for my reinforcement learning race car",
+    tone: "lilac",
+  },
 ];
 
 export const about = [
   "I study Computer Science (AI) at Sheffield and I'm on my placement year at Jaguar Land Rover, where I work on a Python pipeline that turns thousands of documents into structured records.",
-  "Outside work I build machine learning, computer vision and robotics projects: a Clash Royale deck optimiser that won People's Choice at HackSheffield10, a TurtleBot that maps arenas on its own, and a reinforcement learning agent that cut its Laguna Seca lap time from 3:05 to 1:24.",
+  "Outside work I build machine learning, computer vision and robotics projects: a Clash Royale deck optimiser that won People's Choice at HackSheffield10, a TurtleBot that maps arenas on its own, and a reinforcement learning agent that learned to race.",
   "I also mentor Sheffield students applying for placements, mostly on CVs, coding assessments and interviews.",
 ];
 
-export const skills = [
+export const skills: { label: string; tone: Tone; items: string[] }[] = [
   {
     label: "Languages",
+    tone: "blush",
     items: ["Python", "Java", "Ruby", "JavaScript", "SQL", "HTML/CSS", "C#", "Haskell"],
   },
   {
     label: "Tools",
+    tone: "sky",
     items: ["Git", "Linux command line", "IntelliJ IDEA", "VS Code", "Agile & Scrum"],
   },
   {
     label: "Libraries",
+    tone: "mint",
     items: [
       "PyTorch",
       "PyMuPDF",
@@ -83,10 +114,10 @@ export type Project = {
   title: string;
   summary: string;
   stack: string;
+  tone: Tone;
   note?: string;
-  featured?: boolean;
-  // Optional screenshot, e.g. "/projects/clash.png" (file in public/projects/)
-  image?: string;
+  result?: string;
+  resultNote?: string;
   links: Link[];
 };
 
@@ -96,8 +127,10 @@ export const projects: Project[] = [
     summary:
       "Desktop app that analyses and optimises Clash Royale decks with a classifier I trained, plus gameplay metrics in a Tkinter GUI.",
     stack: "Python · PyTorch · Tkinter",
-    note: "HackSheffield10, People's Choice Award",
-    featured: true,
+    tone: "butter",
+    note: "Hackathon winner",
+    result: "People's Choice",
+    resultNote: "HackSheffield10",
     links: [
       {
         label: "Code",
@@ -114,8 +147,8 @@ export const projects: Project[] = [
     summary:
       "Multi-threaded ROS 2 pipeline on a TurtleBot3 that combines LiDAR obstacle avoidance, OpenCV HSV vision and Nav2 map saving to map an arena and find targets.",
     stack: "Python · OpenCV · ROS 2",
+    tone: "sky",
     note: "Team project",
-    featured: true,
     links: [
       {
         label: "Code",
@@ -126,10 +159,12 @@ export const projects: Project[] = [
   {
     title: "Autonomous Race Car (Reinforcement Learning)",
     summary:
-      "Racing agent in TORCS, benchmarking SAC against PPO and rule-based baselines. Reward shaping and speed constraints cut Laguna Seca lap time from 3:05 to 1:24.",
+      "Racing agent in TORCS, benchmarking SAC against PPO and rule-based baselines, with reward shaping and speed constraints tuned along the way.",
     stack: "Python · PyTorch · TORCS",
+    tone: "blush",
     note: "Team project",
-    featured: true,
+    result: "3:05 → 1:24",
+    resultNote: "Laguna Seca lap time",
     links: [
       {
         label: "Code",
@@ -140,8 +175,11 @@ export const projects: Project[] = [
   {
     title: "Noisy Word Search OCR",
     summary:
-      "Word-search reader built from scratch in NumPy using PCA (400-D to 20-D) and k-NN. 100% word accuracy on clean grids, 58.3% on degraded ones.",
+      "Word-search reader built from scratch in NumPy using PCA (400-D to 20-D) and k-NN with noisy 8-directional match scoring.",
     stack: "Python · NumPy",
+    tone: "mint",
+    result: "100% / 58.3%",
+    resultNote: "Word accuracy on clean / degraded grids",
     links: [
       {
         label: "Code",
@@ -154,6 +192,7 @@ export const projects: Project[] = [
     summary:
       "Web app connecting university mentors and mentees, with authentication, profiles, mentor approval workflows and admin dashboards.",
     stack: "Ruby · Sinatra · HTML/CSS · SQLite",
+    tone: "lilac",
     note: "Team project",
     links: [
       { label: "Code", href: "https://github.com/Shadowblades746/Uni-Connect" },

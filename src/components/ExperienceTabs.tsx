@@ -34,11 +34,11 @@ export default function ExperienceTabs({ jobs }: { jobs: Job[] }) {
   }
 
   return (
-    <div className="md:grid md:grid-cols-[12rem_1fr] md:gap-10">
+    <div className="md:grid md:grid-cols-[13rem_1fr] md:gap-8">
       <div
         role="tablist"
         aria-label="Places I've worked"
-        className="mb-8 flex overflow-x-auto border-b border-rule md:mb-0 md:flex-col md:overflow-visible md:border-b-0 md:border-l"
+        className="mb-6 flex gap-3 overflow-x-auto pb-3 pr-2 md:mb-0 md:flex-col md:overflow-visible md:pb-0"
       >
         {jobs.map((job, i) => {
           const selected = i === active;
@@ -56,10 +56,8 @@ export default function ExperienceTabs({ jobs }: { jobs: Job[] }) {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className={`-mb-px whitespace-nowrap border-b-2 px-5 py-3 text-left font-mono text-sm transition-colors duration-150 md:mb-0 md:-ml-px md:border-b-0 md:border-l-2 ${
-                selected
-                  ? "border-ember bg-surface text-ember"
-                  : "border-transparent text-muted hover:bg-surface hover:text-ember"
+              className={`sticker-sm whitespace-nowrap rounded-xl px-4 py-3 text-left font-mono text-sm font-medium transition-colors duration-150 ${
+                selected ? "bg-butter" : "bg-paper hover:bg-blush"
               }`}
             >
               {job.tab}
@@ -75,19 +73,20 @@ export default function ExperienceTabs({ jobs }: { jobs: Job[] }) {
           role="tabpanel"
           aria-labelledby={`tab-${i}`}
           hidden={i !== active}
+          className="sticker rounded-3xl bg-white p-6 sm:p-8"
         >
-          <h3 className="text-xl font-semibold leading-snug">
+          <h3 className="font-serif text-2xl leading-snug sm:text-3xl">
             {job.role}
-            <span className="text-ember"> @ {job.org}</span>
           </h3>
-          <p className="mt-2 font-mono text-xs text-muted">
+          <p className="mt-1 text-lg font-medium">{job.org}</p>
+          <p className="mt-2 font-mono text-xs text-soft">
             {job.dates} · {job.place}
           </p>
-          <ul className="mt-6 space-y-3 text-base leading-7 text-slate">
+          <ul className="mt-6 space-y-3 text-base">
             {job.bullets.map((b) => (
               <li
                 key={b}
-                className="relative pl-7 before:absolute before:left-0 before:top-[0.1em] before:text-ember before:content-['▹']"
+                className="relative pl-8 before:absolute before:left-0 before:top-0 before:content-['✦']"
               >
                 {b}
               </li>
