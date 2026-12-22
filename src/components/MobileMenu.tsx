@@ -23,7 +23,7 @@ export default function MobileMenu({ items, cv }: { items: Item[]; cv: string })
         aria-expanded={open}
         aria-controls="mobile-nav"
         onClick={() => setOpen((o) => !o)}
-        className="sticker-sm rounded-full bg-butter px-4 py-1.5 font-mono text-sm font-medium"
+        className="sticker-sm rounded-md bg-signal px-4 py-1.5 font-mono text-sm font-bold uppercase tracking-wider"
       >
         {open ? "Close" : "Menu"}
       </button>
@@ -32,7 +32,7 @@ export default function MobileMenu({ items, cv }: { items: Item[]; cv: string })
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="absolute inset-x-0 top-16 border-b-2 border-ink bg-paper px-6 py-8"
+          className="absolute inset-x-0 top-16 border-b-[2.5px] border-ink bg-paper px-6 py-8"
         >
           <ul className="space-y-5">
             {items.map((item) => (
@@ -40,7 +40,7 @@ export default function MobileMenu({ items, cv }: { items: Item[]; cv: string })
                 <a
                   href={`#${item.id}`}
                   onClick={() => setOpen(false)}
-                  className="font-serif text-3xl"
+                  className="font-serif text-3xl uppercase"
                 >
                   {item.label}
                 </a>
@@ -51,7 +51,7 @@ export default function MobileMenu({ items, cv }: { items: Item[]; cv: string })
                 href={cv}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="sticker-sm inline-block rounded-full bg-lilac px-5 py-2 font-mono text-sm font-medium"
+                className="sticker-sm inline-block rounded-md bg-butter px-5 py-2 font-mono text-sm font-bold uppercase tracking-wider"
               >
                 CV (PDF)
               </a>

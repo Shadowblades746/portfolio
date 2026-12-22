@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Geist, Geist_Mono, Fraunces, Caveat } from "next/font/google";
+import { Geist, Geist_Mono, Archivo_Black } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,38 +13,59 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const archivo = Archivo_Black({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  weight: "400",
 });
 
-const caveat = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-});
+const description =
+  "Computer Science (AI) student at the University of Sheffield, on placement at Jaguar Land Rover. Python, machine learning and robotics.";
 
 export const metadata: Metadata = {
-  title: "Emad Riyaz Ahamed",
-  description:
-    "Computer Science (AI) student at the University of Sheffield, on placement at Jaguar Land Rover.",
+  metadataBase: new URL("https://emadriyaz.com"),
+  title: "Emad Riyaz Ahamed | Software Engineering & ML",
+  description,
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Emad Riyaz Ahamed",
-    description:
-      "Computer Science (AI) student at the University of Sheffield, on placement at Jaguar Land Rover.",
+    description,
     url: "https://emadriyaz.com",
     siteName: "Emad Riyaz Ahamed",
     type: "website",
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Emad Riyaz Ahamed",
+  url: "https://emadriyaz.com",
+  jobTitle: "Software Engineering Placement Student",
+  worksFor: { "@type": "Organization", name: "Jaguar Land Rover" },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "The University of Sheffield",
+  },
+  sameAs: [
+    "https://github.com/Shadowblades746",
+    "https://www.linkedin.com/in/emad-riyaz/",
+  ],
+};
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${caveat.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable}`}
     >
-      <body className="min-h-screen antialiased">{children}</body>
+      <body className="min-h-screen antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

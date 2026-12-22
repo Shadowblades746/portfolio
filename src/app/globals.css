@@ -1,21 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #fdf8ef; /* page */
-  --ink: #2a2238; /* text and outlines */
-  --soft: #5a5068; /* secondary text */
-  --blush: #ffd6e0;
-  --peach: #ffe0c7;
-  --butter: #fff0b8;
-  --mint: #d2f1e0;
-  --sky: #d4e8ff;
-  --lilac: #e4dbff;
+  --paper: #efeadf; /* warm stone */
+  --ink: #1a2230; /* navy charcoal: text and outlines */
+  --soft: #455063; /* secondary text */
+  --signal: #e2652d; /* rust orange accent */
+  --blush: #e9c3ae; /* clay */
+  --peach: #f0d4a8; /* sand */
+  --butter: #efe0a0; /* wheat */
+  --mint: #c5d9c3; /* sage */
+  --sky: #bfd2e4; /* steel */
+  --lilac: #d2cfe4; /* slate */
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-soft: var(--soft);
+  --color-signal: var(--signal);
   --color-blush: var(--blush);
   --color-peach: var(--peach);
   --color-butter: var(--butter);
@@ -23,9 +25,12 @@
   --color-sky: var(--sky);
   --color-lilac: var(--lilac);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-archivo), "Arial Black", Impact, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
+
+  --radius-xl: 0.25rem;
+  --radius-2xl: 0.375rem;
+  --radius-3xl: 0.5rem;
 
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.5;
@@ -45,9 +50,6 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   background-color: var(--paper);
-  /* faint notebook dot grid */
-  background-image: radial-gradient(rgba(42, 34, 56, 0.1) 1.2px, transparent 1.2px);
-  background-size: 24px 24px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -64,17 +66,16 @@ li {
 }
 
 ::selection {
-  background: var(--lilac);
+  background: var(--signal);
   color: var(--ink);
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--signal);
   outline-offset: 3px;
 }
 
-/* Sticker look: ink outline plus a hard offset shadow */
 .sticker {
   border: 2px solid var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
@@ -88,45 +89,17 @@ button:focus-visible {
 .lift {
   transition:
     transform 150ms ease,
-    box-shadow 150ms ease,
-    background-color 150ms ease;
+    box-shadow 150ms ease;
 }
 
 .lift:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--ink);
-}
-
-/* Scrolling ticker */
-.marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 45s linear infinite;
-}
-
-.marquee:hover {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
+  box-shadow: 5px 5px 0 var(--ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .marquee {
-    animation: none;
-    width: auto;
-    flex-wrap: wrap;
-  }
-
-  .marquee-dup {
-    display: none;
   }
 
   .lift,

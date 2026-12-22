@@ -5,31 +5,22 @@ export const site = {
   name: "Emad Riyaz Ahamed",
   email: "emadriyaz1@gmail.com",
   cv: "/Emad_Riyaz_Ahamed_CV.pdf",
-  tagline: "I build things with Python, mostly ML and robotics.",
+  tagline: "I build software and machine learning systems in Python.",
   intro:
-    "I study Computer Science (Artificial Intelligence) at the University of Sheffield. I'm currently on my placement year at Jaguar Land Rover in Gaydon, working on a Python document-extraction pipeline.",
+    "Computer Science (AI) student at the University of Sheffield, on my placement year at Jaguar Land Rover. There I build a Python pipeline that turns a ~80-hour manual document job into 3–4 hours.",
   github: "https://github.com/Shadowblades746",
   linkedin: "https://www.linkedin.com/in/emad-riyaz/",
-  // Optional: put a photo at public/me.jpg and set this to "/me.jpg". "" hides it.
-  photo: "",
+  // Optional status line shown as a sticker at the top, e.g.
+  // "Open to summer 2027 internships". Leave "" to hide it.
+  seeking: "",
 };
 
 export const nav = [
-  { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
-];
-
-export const ticker = [
-  "Computer Science (AI) at Sheffield",
-  "Placement at Jaguar Land Rover",
-  "HackSheffield10 People's Choice",
-  "~10,000 files → ~2,500 records",
-  "Laguna Seca lap 3:05 → 1:24",
-  "John Roach Scholar",
-  "Year 1: First Class (71.1%)",
 ];
 
 export const stats: { value: string; label: string; tone: Tone }[] = [
@@ -40,20 +31,19 @@ export const stats: { value: string; label: string; tone: Tone }[] = [
   },
   {
     value: "10,000 → 2,500",
-    label: "Files reduced to records by that same pipeline",
+    label: "Files reduced to structured records by that pipeline",
     tone: "mint",
   },
   {
     value: "3:05 → 1:24",
     label: "Laguna Seca lap time for my reinforcement learning race car",
-    tone: "lilac",
+    tone: "sky",
   },
-];
-
-export const about = [
-  "I study Computer Science (AI) at Sheffield and I'm on my placement year at Jaguar Land Rover, where I work on a Python pipeline that turns thousands of documents into structured records.",
-  "Outside work I build machine learning, computer vision and robotics projects: a Clash Royale deck optimiser that won People's Choice at HackSheffield10, a TurtleBot that maps arenas on its own, and a reinforcement learning agent that learned to race.",
-  "I also mentor Sheffield students applying for placements, mostly on CVs, coding assessments and interviews.",
+  {
+    value: "First (71.1%)",
+    label: "Year 1, BSc Computer Science (AI), Sheffield. John Roach Scholar",
+    tone: "butter",
+  },
 ];
 
 export const skills: { label: string; tone: Tone; items: string[] }[] = [
@@ -63,35 +53,34 @@ export const skills: { label: string; tone: Tone; items: string[] }[] = [
     items: ["Python", "Java", "Ruby", "JavaScript", "SQL", "HTML/CSS", "C#", "Haskell"],
   },
   {
-    label: "Tools",
-    tone: "sky",
-    items: ["Git", "Linux command line", "IntelliJ IDEA", "VS Code", "Agile & Scrum"],
+    label: "ML & data",
+    tone: "lilac",
+    items: ["PyTorch", "NumPy", "pandas", "OpenCV", "PyMuPDF", "RapidOCR"],
   },
   {
-    label: "Libraries",
-    tone: "mint",
+    label: "Engineering",
+    tone: "sky",
     items: [
-      "PyTorch",
-      "PyMuPDF",
-      "RapidOCR",
+      "Git",
+      "Linux command line",
       "pytest",
-      "NumPy",
-      "pandas",
-      "OpenCV",
+      "Agile & Scrum",
       "ROS 2",
       "Spring Boot",
       "React",
+      "IntelliJ IDEA",
+      "VS Code",
     ],
   },
 ];
 
 export const experience = [
   {
-    tab: "Jaguar Land Rover",
     role: "Software Engineering Placement Student",
     org: "Jaguar Land Rover",
     place: "Gaydon, UK",
     dates: "Jul 2026 – Present",
+    tone: "peach" as Tone,
     bullets: [
       "Build and maintain a Python document-extraction pipeline (PyMuPDF, RapidOCR, regex, pandas) in an Agile/Scrum team using Git, Pytest and code review.",
       "Refactored it into modular extraction, filtering and normalisation layers, with regression validation.",
@@ -99,11 +88,11 @@ export const experience = [
     ],
   },
   {
-    tab: "School Helpdesk",
     role: "Volunteer, Digital Tech Committee",
     org: "Digital Helpdesk, Reigate Grammar School",
     place: "Reigate, UK",
     dates: "Apr 2023 – Apr 2024",
+    tone: "paper" as const,
     bullets: [
       "In a team of 5 volunteers, troubleshot 50+ student device issues over the school year, often with several requests open at once.",
     ],
@@ -113,6 +102,7 @@ export const experience = [
 export type Project = {
   title: string;
   summary: string;
+  highlights: string[];
   stack: string;
   tone: Tone;
   note?: string;
@@ -123,9 +113,54 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "Autonomous Race Car (Reinforcement Learning)",
+    summary:
+      "Autonomous racing agent in the TORCS simulator, built as a team project.",
+    highlights: [
+      "Benchmarked SAC against PPO and rule-based baselines.",
+      "Refined reward shaping and geofenced speed constraints.",
+      "Cut Laguna Seca lap time from 3:05 to 1:24.",
+    ],
+    stack: "Python · PyTorch · TORCS",
+    tone: "blush",
+    note: "Team project",
+    result: "3:05 → 1:24",
+    resultNote: "Laguna Seca lap time",
+    links: [
+      {
+        label: "Code",
+        href: "https://github.com/Shadowblades746/torcs-rl-autonomous-racer",
+      },
+    ],
+  },
+  {
+    title: "Autonomous ROS 2 SLAM & Vision-Guided Navigation",
+    summary:
+      "TurtleBot3 that autonomously maps an arena and locates targets, built as a team project.",
+    highlights: [
+      "Multi-threaded ROS 2 exploration pipeline.",
+      "Fuses 360° LiDAR obstacle avoidance with OpenCV HSV vision.",
+      "Asynchronous Nav2 SaveMap persistence for the generated maps.",
+    ],
+    stack: "Python · OpenCV · ROS 2",
+    tone: "sky",
+    note: "Team project",
+    links: [
+      {
+        label: "Code",
+        href: "https://github.com/Shadowblades746/ros2-autonomous-slam-navigation",
+      },
+    ],
+  },
+  {
     title: "Clash Royale Deck Analyser",
     summary:
-      "Desktop app that analyses and optimises Clash Royale decks with a classifier I trained, plus gameplay metrics in a Tkinter GUI.",
+      "Desktop app that analyses and optimises Clash Royale decks.",
+    highlights: [
+      "Designed and trained a custom machine-learning classifier.",
+      "Calculates gameplay metrics and presents insights in an interactive Tkinter GUI.",
+      "Won the People's Choice Award at HackSheffield10.",
+    ],
     stack: "Python · PyTorch · Tkinter",
     tone: "butter",
     note: "Hackathon winner",
@@ -143,43 +178,18 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "Autonomous ROS 2 SLAM & Vision-Guided Navigation",
-    summary:
-      "Multi-threaded ROS 2 pipeline on a TurtleBot3 that combines LiDAR obstacle avoidance, OpenCV HSV vision and Nav2 map saving to map an arena and find targets.",
-    stack: "Python · OpenCV · ROS 2",
-    tone: "sky",
-    note: "Team project",
-    links: [
-      {
-        label: "Code",
-        href: "https://github.com/Shadowblades746/ros2-autonomous-slam-navigation",
-      },
-    ],
-  },
-  {
-    title: "Autonomous Race Car (Reinforcement Learning)",
-    summary:
-      "Racing agent in TORCS, benchmarking SAC against PPO and rule-based baselines, with reward shaping and speed constraints tuned along the way.",
-    stack: "Python · PyTorch · TORCS",
-    tone: "blush",
-    note: "Team project",
-    result: "3:05 → 1:24",
-    resultNote: "Laguna Seca lap time",
-    links: [
-      {
-        label: "Code",
-        href: "https://github.com/Shadowblades746/torcs-rl-autonomous-racer",
-      },
-    ],
-  },
-  {
     title: "Noisy Word Search OCR",
     summary:
-      "Word-search reader built from scratch in NumPy using PCA (400-D to 20-D) and k-NN with noisy 8-directional match scoring.",
+      "Computer-vision pipeline built from scratch in NumPy to read word-search grids.",
+    highlights: [
+      "PCA from 400-D to 20-D, keeping over 91% of the variance.",
+      "k-NN classifier (k = 7) with noisy 8-directional match scoring.",
+      "100% word accuracy on clean grids, 58.3% on degraded ones.",
+    ],
     stack: "Python · NumPy",
     tone: "mint",
     result: "100% / 58.3%",
-    resultNote: "Word accuracy on clean / degraded grids",
+    resultNote: "Word accuracy, clean / degraded grids",
     links: [
       {
         label: "Code",
@@ -190,7 +200,12 @@ export const projects: Project[] = [
   {
     title: "Uni-Connect",
     summary:
-      "Web app connecting university mentors and mentees, with authentication, profiles, mentor approval workflows and admin dashboards.",
+      "Web app connecting university mentors and mentees, built as a team project.",
+    highlights: [
+      "Secure authentication and comprehensive profile management.",
+      "Mentor approval workflows and admin dashboards on a SQLite database.",
+      "Built with Git, the Linux command line and Agile/Scrum.",
+    ],
     stack: "Ruby · Sinatra · HTML/CSS · SQLite",
     tone: "lilac",
     note: "Team project",
