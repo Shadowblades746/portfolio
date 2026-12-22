@@ -1,14 +1,9 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
-import ExperienceTabs from "@/components/ExperienceTabs";
 import MobileMenu from "@/components/MobileMenu";
-import { Cross, Hex } from "@/components/Decor";
 import {
   site,
   nav,
-  ticker,
   stats,
-  about,
   skills,
   experience,
   projects,
@@ -19,44 +14,18 @@ import {
   type Tone,
 } from "@/data/site";
 
-const toneBg: Record<Tone, string> = {
+const toneBg: Record<Tone | "paper", string> = {
   blush: "bg-blush",
   peach: "bg-peach",
   butter: "bg-butter",
   mint: "bg-mint",
   sky: "bg-sky",
   lilac: "bg-lilac",
+  paper: "bg-paper",
 };
 
 const chip =
   "sticker-sm lift inline-flex items-center rounded-md px-5 py-2.5 font-mono text-sm font-bold uppercase tracking-wider";
-
-function Ticker() {
-  const row = (
-    <ul className="flex shrink-0 items-center gap-8 pr-8">
-      {ticker.map((t) => (
-        <li key={t} className="flex items-center gap-8 whitespace-nowrap">
-          <span>{t}</span>
-          <Cross className="h-4 w-4 text-signal" />
-        </li>
-      ))}
-    </ul>
-  );
-  return (
-    <div
-      role="region"
-      aria-label="Highlights"
-      className="overflow-hidden border-b-[2.5px] border-ink bg-ink py-3 font-mono text-sm font-medium uppercase tracking-wider text-paper"
-    >
-      <div className="marquee">
-        {row}
-        <div aria-hidden="true" className="marquee-dup flex">
-          {row}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function Section({
   id,
@@ -73,44 +42,34 @@ function Section({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="relative py-16 md:py-24"
+      className="py-14 md:py-20"
     >
-      <div className="mb-10">
+      <div className="mb-8">
         <p className="font-mono text-sm font-medium uppercase tracking-widest text-soft">
           {"// "}
           {note}
         </p>
         <h2
           id={`${id}-title`}
-          className="mt-2 font-serif text-3xl uppercase leading-tight tracking-tight sm:text-5xl"
+          className="mt-2 font-serif text-3xl leading-tight tracking-tight sm:text-4xl"
         >
           {title}
         </h2>
-        <span
-          aria-hidden="true"
-          className="hazard mt-4 block h-3 w-40 border-[2.5px] border-ink"
-        />
+        <span aria-hidden="true" className="mt-3 block h-1 w-16 bg-signal" />
       </div>
       {children}
     </section>
   );
 }
 
-function ProjectCard({ project, i }: { project: Project; i: number }) {
+function ProjectCard({ project }: { project: Project }) {
   const href = project.links[0]?.href;
   return (
     <article className={`sticker rounded-xl p-6 sm:p-8 ${toneBg[project.tone]}`}>
-      <div className="grid gap-6 md:grid-cols-[4rem_1fr_14rem] md:gap-8">
-        <p
-          aria-hidden="true"
-          className="font-serif text-5xl leading-none text-signal [-webkit-text-stroke:2px_var(--ink)]"
-        >
-          {String(i + 1).padStart(2, "0")}
-        </p>
-
+      <div className="grid gap-6 md:grid-cols-[1fr_14rem] md:gap-8">
         <div>
           {project.note ? (
-            <p className="mb-3 inline-block -rotate-1 rounded-md border-2 border-ink bg-paper px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider">
+            <p className="mb-3 inline-block rounded-md border-2 border-ink bg-paper px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider">
               {project.note}
             </p>
           ) : null}
@@ -129,12 +88,22 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
             )}
           </h3>
           <p className="mt-3 text-base">{project.summary}</p>
-          <p className="mt-4 font-mono text-xs font-medium uppercase tracking-wider">
+          <ul className="mt-4 space-y-2 text-base">
+            {project.highlights.map((h) => (
+              <li
+                key={h}
+                className="relative pl-6 before:absolute before:left-0 before:top-0 before:font-bold before:text-signal before:content-['▸']"
+              >
+                {h}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 font-mono text-xs font-medium uppercase tracking-wider">
             {project.stack}
           </p>
         </div>
 
-        <div className="flex flex-col justify-between gap-5 border-t-[2.5px] border-ink pt-5 md:border-l-[2.5px] md:border-t-0 md:pl-6 md:pt-0">
+        <div className="flex flex-col justify-between gap-5 border-t-2 border-ink pt-5 md:border-l-2 md:border-t-0 md:pl-6 md:pt-0">
           {project.result ? (
             <div>
               <p className="font-mono text-xs font-bold uppercase tracking-widest">
@@ -225,9 +194,9 @@ export default function Home() {
         Skip to content
       </a>
 
-      <header className="fixed inset-x-0 top-0 z-20 h-16 border-b-[2.5px] border-ink bg-paper">
+      <header className="fixed inset-x-0 top-0 z-20 h-16 border-b-2 border-ink bg-paper">
         <div className="mx-auto flex h-full max-w-5xl items-center justify-between px-6 sm:px-10">
-          <a href="#top" className="font-serif text-xl uppercase tracking-tight">
+          <a href="#top" className="font-serif text-xl tracking-tight">
             Emad<span className="text-signal">.</span>
           </a>
 
@@ -261,34 +230,31 @@ export default function Home() {
       </header>
 
       <div id="top" className="pt-16">
-        <Ticker />
-
         <div className="mx-auto max-w-5xl px-6 sm:px-10">
           <main id="main">
-            <section
-              aria-label="Introduction"
-              className="relative pb-12 pt-14 sm:pt-24"
-            >
-              <Cross className="absolute right-2 top-8 hidden h-12 w-12 rotate-12 text-signal sm:block" />
-              <Cross className="absolute right-24 top-28 hidden h-7 w-7 text-sky sm:block" />
-              <Hex className="absolute right-6 top-48 hidden h-12 w-12 text-mint sm:block" />
-
-              <p className="sticker-sm mb-6 inline-block -rotate-2 rounded-md bg-butter px-4 py-1.5 font-mono text-sm font-bold uppercase tracking-widest">
-                {"// hi, I'm"}
-              </p>
-              <h1 className="font-serif text-[2.5rem] uppercase leading-[0.95] tracking-tight sm:text-7xl md:text-8xl">
+            <section aria-label="Introduction" className="pb-8 pt-14 sm:pt-20">
+              {site.seeking ? (
+                <p className="sticker-sm mb-6 inline-block rounded-md bg-mint px-4 py-1.5 font-mono text-sm font-bold uppercase tracking-wider">
+                  {site.seeking}
+                </p>
+              ) : (
+                <p className="mb-6 font-mono text-sm font-medium uppercase tracking-widest text-soft">
+                  {"// software engineering placement student"}
+                </p>
+              )}
+              <h1 className="font-serif text-[2.5rem] leading-[0.98] tracking-tight sm:text-7xl md:text-8xl">
                 Emad{" "}
-                <span className="inline-block -rotate-1 rounded-md bg-signal px-3">
+                <span className="inline-block rounded-md bg-signal px-3">
                   Riyaz
                 </span>{" "}
                 Ahamed
               </h1>
-              <p className="mt-6 text-2xl font-bold leading-snug text-soft sm:text-3xl">
+              <p className="mt-6 text-2xl font-bold leading-snug sm:text-3xl">
                 {site.tagline}
               </p>
-              <p className="mt-6 max-w-xl text-lg">{site.intro}</p>
+              <p className="mt-5 max-w-2xl text-lg text-soft">{site.intro}</p>
 
-              <ul className="mt-9 flex flex-wrap gap-4">
+              <ul className="mt-8 flex flex-wrap gap-4">
                 <li>
                   <a href={`mailto:${site.email}`} className={`${chip} bg-butter`}>
                     Email
@@ -326,15 +292,13 @@ export default function Home() {
                 </li>
               </ul>
 
-              <ul className="mt-16 grid gap-6 sm:grid-cols-3">
-                {stats.map((s, i) => (
+              <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {stats.map((s) => (
                   <li
                     key={s.value}
-                    className={`sticker rounded-xl p-6 ${toneBg[s.tone]} ${
-                      i === 1 ? "sm:rotate-1" : "sm:-rotate-1"
-                    }`}
+                    className={`sticker rounded-xl p-5 ${toneBg[s.tone]}`}
                   >
-                    <p className="font-serif text-2xl leading-tight sm:text-3xl">
+                    <p className="font-serif text-2xl leading-tight">
                       {s.value}
                     </p>
                     <p className="mt-3 text-sm">{s.label}</p>
@@ -343,91 +307,81 @@ export default function Home() {
               </ul>
             </section>
 
-            <Section id="about" note="a little about me" title="About">
-              <div
-                className={
-                  site.photo ? "grid gap-12 md:grid-cols-[3fr_2fr]" : "max-w-2xl"
-                }
-              >
-                <div>
-                  <div className="space-y-5 text-base">
-                    {about.map((p) => (
-                      <p key={p}>{p}</p>
-                    ))}
-                  </div>
-                  <div className="mt-10 space-y-7">
-                    {skills.map((s) => (
-                      <div key={s.label}>
-                        <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-soft">
-                          {s.label}
-                        </h3>
-                        <ul className="mt-3 flex flex-wrap gap-2.5">
-                          {s.items.map((item) => (
-                            <li
-                              key={item}
-                              className={`sticker-sm rounded-md px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider ${toneBg[s.tone]}`}
-                            >
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {site.photo ? (
-                  <figure className="mx-auto w-full max-w-xs rotate-2 self-start md:mx-0">
-                    <div className="sticker bg-white p-3 pb-10">
-                      <div className="relative aspect-square">
-                        <Image
-                          src={site.photo}
-                          alt="Emad Riyaz Ahamed"
-                          fill
-                          sizes="(min-width: 768px) 320px, 80vw"
-                          className="object-cover grayscale"
-                        />
-                      </div>
+            <Section id="experience" note="experience" title="Where I've worked">
+              <div className="space-y-6">
+                {experience.map((e) => (
+                  <article
+                    key={e.role + e.org}
+                    className={`sticker rounded-xl p-6 sm:p-8 ${toneBg[e.tone]}`}
+                  >
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                      <h3 className="font-serif text-xl leading-snug sm:text-2xl">
+                        {e.role}
+                      </h3>
+                      <p className="shrink-0 font-mono text-xs font-medium">
+                        {e.dates}
+                      </p>
                     </div>
-                    <figcaption className="-mt-8 text-center font-mono text-sm font-bold uppercase tracking-widest">
-                      {"// that's me"}
-                    </figcaption>
-                  </figure>
-                ) : null}
-              </div>
-            </Section>
-
-            <Section
-              id="experience"
-              note="the day job, mostly"
-              title="Experience"
-            >
-              <ExperienceTabs jobs={experience} />
-            </Section>
-
-            <Section id="projects" note="things I made" title="Projects">
-              <div className="space-y-8">
-                {projects.map((p, i) => (
-                  <ProjectCard key={p.title} project={p} i={i} />
+                    <p className="mt-1 text-lg font-bold">
+                      {e.org}
+                      <span className="font-normal text-soft"> · {e.place}</span>
+                    </p>
+                    <ul className="mt-5 space-y-3 text-base">
+                      {e.bullets.map((b) => (
+                        <li
+                          key={b}
+                          className="relative pl-6 before:absolute before:left-0 before:top-0 before:font-bold before:text-signal before:content-['▸']"
+                        >
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
                 ))}
               </div>
             </Section>
 
-            <Section
-              id="education"
-              note="the official bits"
-              title="Education & more"
-            >
+            <Section id="projects" note="projects" title="What I've built">
+              <div className="space-y-8">
+                {projects.map((p) => (
+                  <ProjectCard key={p.title} project={p} />
+                ))}
+              </div>
+            </Section>
+
+            <Section id="skills" note="skills" title="What I work with">
+              <div className="space-y-7">
+                {skills.map((s) => (
+                  <div key={s.label}>
+                    <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-soft">
+                      {s.label}
+                    </h3>
+                    <ul className="mt-3 flex flex-wrap gap-2.5">
+                      {s.items.map((item) => (
+                        <li
+                          key={item}
+                          className={`sticker-sm rounded-md px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider ${toneBg[s.tone]}`}
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </Section>
+
+            <Section id="education" note="education & more" title="Background">
               <div className="grid gap-8 md:grid-cols-2">
                 <div className="space-y-8">
-                  <Panel note="school" tone="sky">
+                  <Panel note="education" tone="sky">
                     <Rows items={education} />
                   </Panel>
                   <Panel note="awards" tone="butter">
                     <Rows items={awards} />
                   </Panel>
                 </div>
-                <Panel note="mentoring & leading" tone="mint">
+                <Panel note="mentoring & leadership" tone="mint">
                   <Rows items={mentoring} />
                 </Panel>
               </div>
@@ -436,37 +390,59 @@ export default function Home() {
             <section
               id="contact"
               aria-labelledby="contact-title"
-              className="py-16 md:py-24"
+              className="py-14 md:py-20"
             >
-              <div className="sticker relative rounded-xl bg-lilac p-8 text-center sm:p-14">
-                <Cross className="absolute left-6 top-6 hidden h-9 w-9 -rotate-12 text-signal sm:block" />
-                <Hex className="absolute bottom-8 right-8 hidden h-12 w-12 text-butter sm:block" />
+              <div className="sticker rounded-xl bg-lilac p-8 sm:p-12">
                 <p className="font-mono text-sm font-bold uppercase tracking-widest">
-                  {"// what's next?"}
+                  {"// contact"}
                 </p>
                 <h2
                   id="contact-title"
-                  className="mt-2 font-serif text-4xl uppercase leading-tight sm:text-6xl"
+                  className="mt-2 font-serif text-3xl leading-tight sm:text-5xl"
                 >
-                  Say hi
+                  Get in touch
                 </h2>
-                <p className="mx-auto mt-5 max-w-lg text-lg">
+                <p className="mt-4 max-w-xl text-lg">
                   Email is the quickest way to reach me. I&rsquo;m glad to talk
                   about the projects above, my placement year, or applying for
                   placements at Sheffield.
                 </p>
-                <a
-                  href={`mailto:${site.email}`}
-                  className={`${chip} mt-9 bg-signal`}
-                >
-                  {site.email}
-                </a>
+                <ul className="mt-8 flex flex-wrap gap-4">
+                  <li>
+                    <a
+                      href={`mailto:${site.email}`}
+                      className={`${chip} bg-signal normal-case tracking-normal`}
+                    >
+                      {site.email}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={site.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${chip} bg-paper`}
+                    >
+                      GitHub ↗
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={site.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${chip} bg-paper`}
+                    >
+                      LinkedIn ↗
+                    </a>
+                  </li>
+                </ul>
               </div>
             </section>
           </main>
 
           <footer className="pb-10 text-center font-mono text-xs uppercase tracking-wider text-soft">
-            © 2026 {site.name} · built with Next.js, Tailwind and Geist
+            © 2026 {site.name}
           </footer>
         </div>
       </div>
