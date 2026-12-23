@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Geist, Geist_Mono, Archivo_Black } from "next/font/google";
+import {
+  Geist,
+  Geist_Mono,
+  Archivo_Black,
+  Caveat,
+} from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,6 +22,11 @@ const archivo = Archivo_Black({
   variable: "--font-archivo",
   subsets: ["latin"],
   weight: "400",
+});
+
+const caveat = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
 });
 
 const description =
@@ -57,7 +67,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} ${caveat.variable}`}
     >
       <body className="min-h-screen antialiased">
         <script

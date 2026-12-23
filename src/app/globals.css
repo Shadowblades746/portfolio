@@ -2,15 +2,13 @@
 
 :root {
   --paper: #efeadf; /* warm stone */
-  --ink: #1a2230; /* navy charcoal: text and outlines */
+  --ink: #1a2230; /* navy charcoal: text, outlines, dark sections */
   --soft: #455063; /* secondary text */
   --signal: #e2652d; /* rust orange accent */
-  --blush: #e9c3ae; /* clay */
-  --peach: #f0d4a8; /* sand */
-  --butter: #efe0a0; /* wheat */
-  --mint: #c5d9c3; /* sage */
-  --sky: #bfd2e4; /* steel */
-  --lilac: #d2cfe4; /* slate */
+  --peach: #eed3a6; /* sand */
+  --butter: #e8d79a; /* wheat */
+  --mint: #bdd3bc; /* sage */
+  --sky: #b5cadf; /* steel */
 }
 
 @theme inline {
@@ -18,15 +16,14 @@
   --color-ink: var(--ink);
   --color-soft: var(--soft);
   --color-signal: var(--signal);
-  --color-blush: var(--blush);
   --color-peach: var(--peach);
   --color-butter: var(--butter);
   --color-mint: var(--mint);
   --color-sky: var(--sky);
-  --color-lilac: var(--lilac);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-archivo), "Arial Black", Impact, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
 
   --radius-xl: 0.25rem;
   --radius-2xl: 0.375rem;
@@ -76,6 +73,7 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+/* On light backgrounds */
 .sticker {
   border: 2px solid var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
@@ -84,6 +82,12 @@ button:focus-visible {
 .sticker-sm {
   border: 2px solid var(--ink);
   box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* On dark backgrounds: orange shadow */
+.sticker-dark {
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--signal);
 }
 
 .lift {
@@ -97,6 +101,10 @@ button:focus-visible {
   box-shadow: 5px 5px 0 var(--ink);
 }
 
+.sticker-dark.lift:hover {
+  box-shadow: 6px 6px 0 var(--signal);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -107,4 +115,8 @@ button:focus-visible {
     transition: none;
     transform: none;
   }
+}
+
+.font-hand {
+  font-family: var(--font-caveat), "Comic Sans MS", cursive;
 }

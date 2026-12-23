@@ -1,5 +1,5 @@
 export type Link = { label: string; href: string };
-export type Tone = "blush" | "peach" | "butter" | "mint" | "sky" | "lilac";
+export type Tone = "peach" | "butter" | "mint" | "sky";
 
 export const site = {
   name: "Emad Riyaz Ahamed",
@@ -10,9 +10,12 @@ export const site = {
     "Computer Science (AI) student at the University of Sheffield, on my placement year at Jaguar Land Rover. There I build a Python pipeline that turns a ~80-hour manual document job into 3–4 hours.",
   github: "https://github.com/Shadowblades746",
   linkedin: "https://www.linkedin.com/in/emad-riyaz/",
-  // Optional status line shown as a sticker at the top, e.g.
-  // "Open to summer 2027 internships". Leave "" to hide it.
+  // Put a photo at public/me.jpg and set this to "/me.jpg". "" hides it.
+  photo: "/me.jpg",
+  // Optional sticker, e.g. "Open to summer 2027 internships". "" hides it.
   seeking: "",
+  // Short handwritten line under the hero buttons. "" hides it.
+  now: "Placement at Jaguar Land Rover, mentoring Sheffield students applying for placements.",
 };
 
 export const nav = [
@@ -20,6 +23,7 @@ export const nav = [
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
   { id: "education", label: "Education" },
+  { id: "hobbies", label: "Hobbies" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -49,12 +53,12 @@ export const stats: { value: string; label: string; tone: Tone }[] = [
 export const skills: { label: string; tone: Tone; items: string[] }[] = [
   {
     label: "Languages",
-    tone: "blush",
+    tone: "peach",
     items: ["Python", "Java", "Ruby", "JavaScript", "SQL", "HTML/CSS", "C#", "Haskell"],
   },
   {
     label: "ML & data",
-    tone: "lilac",
+    tone: "mint",
     items: ["PyTorch", "NumPy", "pandas", "OpenCV", "PyMuPDF", "RapidOCR"],
   },
   {
@@ -74,13 +78,20 @@ export const skills: { label: string; tone: Tone; items: string[] }[] = [
   },
 ];
 
-export const experience = [
+export const experience: {
+  role: string;
+  org: string;
+  place: string;
+  dates: string;
+  tone: Tone | "paper";
+  bullets: string[];
+}[] = [
   {
     role: "Software Engineering Placement Student",
     org: "Jaguar Land Rover",
     place: "Gaydon, UK",
     dates: "Jul 2026 – Present",
-    tone: "peach" as Tone,
+    tone: "peach",
     bullets: [
       "Build and maintain a Python document-extraction pipeline (PyMuPDF, RapidOCR, regex, pandas) in an Agile/Scrum team using Git, Pytest and code review.",
       "Refactored it into modular extraction, filtering and normalisation layers, with regression validation.",
@@ -92,7 +103,7 @@ export const experience = [
     org: "Digital Helpdesk, Reigate Grammar School",
     place: "Reigate, UK",
     dates: "Apr 2023 – Apr 2024",
-    tone: "paper" as const,
+    tone: "paper",
     bullets: [
       "In a team of 5 volunteers, troubleshot 50+ student device issues over the school year, often with several requests open at once.",
     ],
@@ -108,6 +119,9 @@ export type Project = {
   note?: string;
   result?: string;
   resultNote?: string;
+  // Optional handwritten note in your own words, e.g. "my first reward
+  // function made the car spin in circles". Leave out to hide.
+  lesson?: string;
   links: Link[];
 };
 
@@ -122,7 +136,7 @@ export const projects: Project[] = [
       "Cut Laguna Seca lap time from 3:05 to 1:24.",
     ],
     stack: "Python · PyTorch · TORCS",
-    tone: "blush",
+    tone: "peach",
     note: "Team project",
     result: "3:05 → 1:24",
     resultNote: "Laguna Seca lap time",
@@ -154,8 +168,7 @@ export const projects: Project[] = [
   },
   {
     title: "Clash Royale Deck Analyser",
-    summary:
-      "Desktop app that analyses and optimises Clash Royale decks.",
+    summary: "Desktop app that analyses and optimises Clash Royale decks.",
     highlights: [
       "Designed and trained a custom machine-learning classifier.",
       "Calculates gameplay metrics and presents insights in an interactive Tkinter GUI.",
@@ -207,7 +220,7 @@ export const projects: Project[] = [
       "Built with Git, the Linux command line and Agile/Scrum.",
     ],
     stack: "Ruby · Sinatra · HTML/CSS · SQLite",
-    tone: "lilac",
+    tone: "sky",
     note: "Team project",
     links: [
       { label: "Code", href: "https://github.com/Shadowblades746/Uni-Connect" },
@@ -252,4 +265,35 @@ export const awards = [
     detail: "Clash Royale Deck Analyser",
   },
   { title: "John Roach Scholar", detail: "University of Sheffield" },
+];
+
+// Edit these so they say exactly what's true for you. Add real numbers
+// (e.g. lift PRs) only if you want them public.
+export const hobbies: { title: string; text: string; tone: Tone }[] = [
+  {
+    title: "powerlifting",
+    text: "Competitive raw powerlifter (British Powerlifting, junior U66 kg). 160 kg squat and 115 kg bench in competition, 237.5 kg deadlift in the gym. I care about the mechanics and the programming, not just adding plates.",
+    tone: "peach",
+  },
+  {
+    title: "piano",
+    text: "Relearning it and playing by ear, mostly anime and contemporary pieces. I bought a second-hand digital piano with a dead key, opened it up, cleaned the sensor, and it works again.",
+    tone: "sky",
+  },
+  {
+    title: "local AI",
+    text: "I run local LLMs with Ollama and LM Studio and tinker with how they behave on my own hardware.",
+    tone: "mint",
+  },
+  {
+    title: "anime, games & books",
+    text: "Frieren, Clannad and Steins;Gate on the anime side, Far Cry and Clash Royale clan wars on the gaming side, and fantasy novels on the Kindle.",
+    tone: "butter",
+  },
+];
+
+export const facts = [
+  "I type about 130 WPM",
+  "I wrote and hosted a 30-question pub quiz for ~80 people at the JLR Christmas dinner",
+  "I once hiked 20 km across the Chiltern Hills",
 ];
